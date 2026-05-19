@@ -1,0 +1,26 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build:
+  stage: build
+  script:
+    - echo "BUILD START"
+    - gcc main.c -o app
+    - ls -l app
+  artifacts:
+    paths:
+      - app
+
+test:
+  stage: test
+  script:
+    - echo "TEST START"
+    - chmod +x app
+    - ./app
+
+deploy:
+  stage: deploy
+  script:
+    - echo "ORDER SYSTEM DEPLOYED SUCCESSFULLY"
